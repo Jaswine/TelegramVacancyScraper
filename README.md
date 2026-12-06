@@ -2,6 +2,18 @@
 
 __________________
 
+## ✒️ Description
+
+For automatic parsing vacancies from telegram accounts and filter them.
+
+
+## 🗃️ Architecture
+
+**Tech Stack:**
+- Python 3.11+
+- Fast API
+- Redis (+-)
+
 
 ## 🚀 Quick Start
 
@@ -59,8 +71,42 @@ make run-api
 #### 6. Test API
 
 - **API:** Open http://0.0.0.0:8000/api/ to view API
-- **API Endpoints: ** Open http://127.0.0.1:8100/docs to view API Endpoints
+- **API Endpoints:** Open http://127.0.0.1:8100/docs to view API Endpoints
 
+
+## 🛠️ Available Commands
+
+All commands are executed via `make`:
+
+### Environment Management
+- `make setup` — install uv, create virtual environment and activate pre-commit hooks
+- `make install` — install dependencies from pyproject.toml
+- `make clean` — remove temporary files
+
+### Local Run
+- `make run-api` — run API
+
+
+## 📂 Project Structure
+
+```
+vacancy-parser/ 
+├── src/
+│   ├── config.py           # Settings 
+│   ├── main.py           
+│   ├── routers.py          # Routers
+│   ├── schemas.py          # Schemas
+│   ├── services.py         # Services
+│   └── utils.py            # Utils
+├── tests/
+│   └── main.py 
+├── .env.example
+├── .python-version
+├── makefile
+├── pyproject.toml
+├── README.md
+└── uv.lock
+```
 
 
 ## 📨 Telegram Message Payload
@@ -72,7 +118,7 @@ Message(
     id=1933, 
     peer_id=PeerChannel(channel_id=2367224760), 
     date=datetime.datetime(2026, 12, 6, 11, 43, 55, tzinfo=datetime.timezone.utc), 
-    message='Senior FullStack QA Engineer with Python (Programming language) в CoinsPaid: https://www.remocate.app/jobs/senior-fullstack-qa-engineer-with-python-programming-language-coinspaid\n\nМожно работать удалённо. Зарплата в валюте.\n\nПри отклике укажите, что нашли вакансию на Remocate.', 
+    message='Senior FullStack QA Engineer with Python...', 
     out=False, 
     mentioned=False, 
     media_unread=False, 
@@ -130,7 +176,39 @@ Message(
     id=1933, 
     peer_id=PeerChannel(channel_id=2367224760), 
     date=datetime.datetime(2026, 12, 6, 11, 43, 55, tzinfo=datetime.timezone.utc), 
-    message='Senior FullStack QA Engineer with Python (Programming language) в CoinsPaid: https://www.remocate.app/jobs/senior-fullstack-qa-engineer-with-python-programming-language-coinspaid\n\nМожно работать удалённо. Зарплата в валюте.\n\nПри отклике укажите, что нашли вакансию на Remocate.', 
+    message='Senior FullStack QA Engineer with Python...', 
     views=183, 
 )
 ```
+
+
+## 🔧 Configuration
+
+### Environment Variables
+
+#### Required Variables
+
+| Variable        | Description       | Example (Local)   | Example (Prod)        |
+|-----------------|-------------------|-------------------|-----------------------|
+| `API_ID`        | Telegram app_id   | `123456543`       | `123456543`           |
+| `API_HASH`      | Telegram api_hash | `12hafln...jnw29` | `12hafln...jnw29`     |
+
+#### Optional Variables (with defaults)
+
+| Variable          | Description             | Default Value |
+|-------------------|-------------------------|---------------|
+| `LOG_LEVEL`       | Logging level           | `INFO`        |
+
+
+
+[//]: # (## 📚 Documentation)
+
+[//]: # (## 📊 Monitoring)
+
+
+## 🐛 Issues and Support
+
+If you encounter problems:
+1. Check logs: open local terminal with logs
+2. Check environment variables in `.env`
+3. Create issue in GitHub
