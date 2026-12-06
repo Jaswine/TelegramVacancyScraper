@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field, field_validator
+from datetime import datetime
 
 
 class VacancyParseRequest(BaseModel):
@@ -27,7 +28,11 @@ class VacancyParseRequest(BaseModel):
 
 
 class VacancyParseSchema(BaseModel):
-    name: str
+    id: int
+    peer_id: str | int
+    date: datetime
+    message: str = ""
+    views: int = Field(default=0)
 
 class VacancyParsePaginationSchema(BaseModel):
     page: int
