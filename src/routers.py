@@ -1,4 +1,4 @@
-
+import keyword
 import logging
 from pydoc import pager
 
@@ -9,6 +9,7 @@ from telethon.sync import TelegramClient
 from schemas import VacancyParseRequest, VacancyParsePaginationSchema, VacancyParseSchema
 from config import BaseSettings
 from src.config import settings
+from src.utils import matches_keywords, extract_peer_id, looks_like_vacancy, matches_negative_keywords
 
 router = APIRouter(prefix="", tags=["Main"])
 
@@ -78,44 +79,54 @@ async def get_vacancies(
                             continue
 
                         # Фильтруем
-                        text_lower = message.message.lower()
-                        if any(kw.lower() in text_lower for kw in request_data.keywords):
-                            raw_peer_id = getattr(message.peer_id, "channel_id", None) or getattr(
-                                message.peer_id, "chat_id", None
-                            ) or getattr(message.peer_id, "user_id", None) or str(message.peer_id)
+                        keywords = [kw.lower() for kw in (request_data.keywords or []) if kw.strip()]
+                        negative_keywords = [kw.lower() for kw in (request_data.negative_keywords or []) if kw.strip()]
 
-                            # Добавляем в список вакансий
-                            vacancies.append(
-                                VacancyParseSchema(
-                                    id=message.id,
-                                    peer_id=str(raw_peer_id),
-                                    date=message.date,
-                                    message=message.message,
-                                    views=message.views or 0,
-                                )
+                        if not matches_keywords(message.message, keywords):
+                            continue
+
+                        if not matches_negative_keywords(message.message, negative_keywords):
+                            continue
+
+                        # Удаляем всякие новости
+                        if not looks_like_vacancy(message.message):
+                            continue
+
+                        peer_id = extract_peer_id(message)
+
+                        # Добавляем в список вакансий
+                        vacancies.append(
+                            VacancyParseSchema(
+                                id=message.id,
+                                peer_id=peer_id,
+                                date=message.date,
+                                message=message.message,
+                                views=message.views or 0,
                             )
-
-                            # Ставим отметочку что еще один пост был обработан
-                            matched_count += 1
-
-                            logger.debug(
-                                "Matched vacancy: channel=%s msg_id=%s peer_id=%s views=%s preview=%r",
-                                channel,
-                                message.id,
-                                raw_peer_id,
-                                message.views or 0,
-                                message.message.replace("\n", " ")[:50],
-                            )
-
-                        logger.info(
-                            "Finished channel=%s: scanned=%d, matched=%d",
-                            channel,
-                            scanned_count,
-                            matched_count,
                         )
+
+                        # Ставим отметочку что еще один пост был обработан
+                        matched_count += 1
+
+                        logger.debug(
+                            "Matched vacancy: channel=%s msg_id=%s peer_id=%s views=%s preview=%r",
+                            channel,
+                            message.id,
+                            peer_id,
+                            message.views or 0,
+                            message.message.replace("\n", " ")[:50],
+                        )
+
                 except Exception as e:
                     logger.exception("Failed while scanning channel=%s, error: %d", channel, e)
                     raise
+
+            logger.info(
+                "Finished channel=%s: scanned=%d, matched=%d",
+                channel,
+                scanned_count,
+                matched_count,
+            )
 
         # Добавить кеширование в редиссссс
 

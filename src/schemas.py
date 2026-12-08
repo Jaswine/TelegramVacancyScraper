@@ -11,6 +11,9 @@ class VacancyParseRequest(BaseModel):
         ...,
         description="Список ключевых слов для фильтрации вакансий",
     )
+    negative_keywords: list[str] = Field(
+        description="Список негативных ключевых слов для фильтрации вакансий"
+    )
     period: int = Field(
         default=30,
         ge=1,
