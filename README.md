@@ -13,7 +13,7 @@ For automatic parsing vacancies from telegram accounts and filter them.
 **Tech Stack:**
 - Python 3.11+
 - Fast API
-- Redis (+-)
+- React 
 
 
 ## 🚀 Quick Start

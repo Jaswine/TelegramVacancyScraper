@@ -1,13 +1,10 @@
-import keyword
 import logging
-from pydoc import pager
 
 from fastapi import APIRouter, HTTPException, status
 from datetime import datetime, timedelta, timezone
 from telethon.sync import TelegramClient
 
 from schemas import VacancyParseRequest, VacancyParsePaginationSchema, VacancyParseSchema
-from config import BaseSettings
 from src.config import settings
 from src.utils import matches_keywords, extract_peer_id, looks_like_vacancy, matches_negative_keywords
 
