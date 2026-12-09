@@ -24,7 +24,6 @@ logger = logging.getLogger(__name__)
 async def get_vacancies(
         request_data: VacancyParseRequest
 ):
-    logger.info("\n\nGET VACANCIES\n")
     try:
         # Вычисляем дату
         cutoff_date = datetime.now(timezone.utc) - timedelta(days=request_data.period)
