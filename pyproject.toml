@@ -14,3 +14,5 @@ dependencies = [
 
     "telethon>=1.46.0",
 ]
+[tool.poetry]
+package-mode = false

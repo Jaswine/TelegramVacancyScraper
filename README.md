@@ -8,6 +8,18 @@ For automatic parsing vacancies from telegram accounts and filter them.
 
 ![front_1.png](docs/front_1.png)
 
+
+# ✨ Futures
+
+- [+] - Добавить возможность также ввести список слов исключений
+- [+] - как-то отфильтровывать вакансии от новостей, рекламы и прочего мусора (по ключевым словам?!)
+- [+] - возможность просто кинуть файл со списком всех полей и не париться или скачать текущий список настроенный чтобы потом кинуть
+- [ ] - добавить сортировку по просмотрам, датам, туды-сюды
+- [ ] - добавить кеширование вакансий в редис чтобы не при повторном запросе меньше 10 минут не трогать telegram 
+- [ ] - выводить кнопочку "Откликнуться" если она есть там и нет телеграм ников
+- [ ] - выводить название вакансии отдельно большими буквами, если оно есть
+
+
 ## 🗃️ Architecture
 
 **Tech Stack:**
@@ -26,7 +38,9 @@ For automatic parsing vacancies from telegram accounts and filter them.
 
 #### 1. Prerequisites
 
-- Python 3.11+
+- Python 3.11+ 
+- Node.js 20+ 
+- Telegram API credentials (`API_ID` и `API_HASH`) with [my.telegram.org](https://my.telegram.org)
 
 #### 2. Install Dependencies
 
@@ -64,15 +78,30 @@ select a Platform, and click "Create application".
 
 #### 5. Run API
 
-**In first terminal (WhatsApp API):**
+**In the terminal:**
 ```bash
 make run-api
 ```
 
-#### 6. Test API
+#### 6. Install Dependencies for WEB Version
+
+**In the terminal:**
+```bash
+npm install
+```
+
+#### 7. Run WEB
+
+**In the terminal:**
+```bash
+npm run dev
+```
+
+#### 8. Test API & WEB
 
 - **API:** Open http://0.0.0.0:8000/api/ to view API
 - **API Endpoints:** Open http://127.0.0.1:8100/docs to view API Endpoints
+- **WEB:** Open http://localhost:5173/ to view WEB
 
 
 ## 🛠️ Available Commands
@@ -81,31 +110,36 @@ All commands are executed via `make`:
 
 ### Environment Management
 - `make setup` — install uv, create virtual environment and activate pre-commit hooks
-- `make install` — install dependencies from pyproject.toml
+- `make install-back` — install backend dependencies from pyproject.toml
+- `make install-front` — install frontend dependencies
 - `make clean` — remove temporary files
 
 ### Local Run
 - `make run-api` — run API
+- `make run-front` — run Front
+- `run-all` - run all
 
 
 ## 📂 Project Structure
 
 ```
 vacancy-parser/ 
+├── docs/                   # Docs 
 ├── src/
 │   ├── config.py           # Settings 
 │   ├── main.py           
 │   ├── routers.py          # Routers
 │   ├── schemas.py          # Schemas
-│   ├── services.py         # Services
 │   └── utils.py            # Utils
 ├── tests/
 │   └── main.py 
 ├── .env.example
 ├── .python-version
 ├── makefile
+├── poetry.lock
 ├── pyproject.toml
-├── README.md
+├── README.md               # Documentation
+├── test_filters.json       # Test json for web
 └── uv.lock
 ```
 
@@ -199,16 +233,6 @@ Message(
 | Variable          | Description             | Default Value |
 |-------------------|-------------------------|---------------|
 | `LOG_LEVEL`       | Logging level           | `INFO`        |
-
-
-
-# ✨ Futures
-
-- [+] - Добавить возможность также ввести список слов исключений
-- [+] - как-то отфильтровывать вакансии от новостей, рекламы и прочего мусора (по ключевым словам?!)
-- [+] - возможность просто кинуть файл со списком всех полей и не париться или скачать текущий список настроенный чтобы потом кинуть
-- [ ] - добавить сортировку по просмотрам, датам, туды-сюды
-- [ ] - добавить кеширование вакансий в редис чтобы не при повторном запросе меньше 10 минут не трогать telegram 
 
 
 # Tests
