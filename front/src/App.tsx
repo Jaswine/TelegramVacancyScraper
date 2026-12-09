@@ -43,6 +43,16 @@ function App() {
 			})
 	}
 
+
+  const formatDate = (iso: string) =>
+    new Date(iso).toLocaleString("ru-RU", {
+      day: "numeric",
+      month: "long",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+
   return (
     <div className={styles.vacancy}>
 
@@ -66,8 +76,8 @@ function App() {
               <div className={styles.vacancy__item} key={vacancy.id}>
                 <p>{vacancy.message}</p>
                 <div className={styles.vacancy__item__channel}>
-                  <span>{vacancy.views} views</span>
-                  <span>{vacancy.date}</span>
+                  <span>👀 {vacancy.views}</span>
+                  <span>{formatDate(vacancy.date)}</span>
                 </div>
               </div>
           ) : <p>No vacancies found</p>}
