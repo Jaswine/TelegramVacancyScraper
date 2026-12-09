@@ -1,0 +1,39 @@
+
+* {
+	font-family: "Ubuntu",sans-serif;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	/* transition: all .3s linear; */
+}
+:root{
+	--white: #fff;
+	--black: #222;
+	--primary: #202020;
+	--orange: #ff6b00;
+}
+body{
+	min-height: 100vh;
+	overflow-x: hidden;
+    font-size: 18px;
+    font-family:'Courier New', Courier, monospace;
+	color: var(--primary)
+}
+::selection {
+    background-color: var(--primary);
+	color: var(--white)
+}
+.error {
+    background-color: var(--primary);
+    padding: 6px 12px;
+    font-size: 22px;
+    border-radius: 10px;
+}
+::-webkit-scrollbar {
+	background-color: transparent;
+	width: 12px;
+}
+::-webkit-scrollbar-thumb {
+	background-color: var(--primary);
+	border-radius: 2px;
+}

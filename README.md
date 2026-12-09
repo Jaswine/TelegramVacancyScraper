@@ -203,10 +203,27 @@ Message(
 
 # ✨ Futures
 
-
 - [+] - Добавить возможность также ввести список слов исключений
 - [+] - как-то отфильтровывать вакансии от новостей, рекламы и прочего мусора (по ключевым словам?!)
 
+
+# Tests
+
+```shell
+curl --request GET \
+  --url http://0.0.0.0:8100/api/parse \
+  --header 'Content-Type: application/json' \
+  --header 'User-Agent: insomnia/12.0.0' \
+  --data '{
+	"channels": ["remocatedevs", "devkz_jobs", "iGaming_work", "workingincrypto", "opento_dev", "cryptoheadhunter", "workitkz", "Remoteit", "JobOfferInside", "choicy_work", "web30job"],
+	
+	"keywords": ["support", "python", "java", "devops", "сис админ", "sys admin", "manager", "assistant", "ассистент", "поддержка", "javascript"],
+	
+	"negative_keywords": [],
+	
+	"period": 10
+}'
+```
 
 [//]: # (## 📚 Documentation)
 

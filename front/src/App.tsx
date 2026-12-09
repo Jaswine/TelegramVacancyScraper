@@ -1,0 +1,193 @@
+import { useState, useEffect } from 'react'
+import styles from './App.module.css'
+import { $axios } from './api'
+
+function App() {
+  const [vacancies, setVacancies] = useState([])
+  const [vacanciesData, setVacanciesData] = useState("")
+
+  const [channels, setChannels] = useState([])
+  const [keywords, setKeywords] = useState([])
+  const [negative_keywords, setNegativeKeywords] = useState([])
+
+  // Поля ввода (черновики) сохранять не нужно
+  const [channelNickname, setChannelNickname] = useState("")
+  const [keywordName, setKeywordName] = useState("")
+  const [negativeKeywordName, setNegativeKeywordName] = useState("")
+
+  const [period, setPeriod] = useState(0)
+
+  const [error, setError] = useState("")
+
+
+  useEffect(() => {
+		// getVacancies()
+	}, [])
+
+  const getVacancies = () => {
+		$axios.post('/parse', {
+      channels: channels,
+      keywords: keywords,
+      negative_keywords: negative_keywords,
+      period: period,
+		})
+			.then((response) => {
+				console.log(response.data)
+        setVacanciesData(response.data)
+				setVacancies(response.data.items)
+        setError("")
+			})
+			.catch((error) => {
+				console.log(error)
+        setError(error)
+			})
+	}
+
+  return (
+    <div className={styles.vacancy}>
+
+      <div className={styles.vacancy__top}>
+        <h2>✨ Jobs  ∙  {vacanciesData.total}</h2>
+      </div>
+
+      <div className={styles.vacancy__inner}>
+        <div className={styles.vacancy__left}>
+
+          {/* Error message */}
+
+          {error && (
+            <div className={styles.vacancy__error}>
+              <p>⚠️ {error.message}</p>
+            </div>
+          )}
+
+          <div className={styles.vacancy__list}>
+            {vacancies ? vacancies.map(vacancy => 
+              <div className={styles.vacancy__item} key={vacancy.id}>
+                <p>{vacancy.message}</p>
+                <div className={styles.vacancy__item__channel}>
+                  <span>{vacancy.views} views</span>
+                  <span>{vacancy.date}</span>
+                </div>
+              </div>
+          ) : <p>No vacancies found</p>}
+
+          </div>
+        </div>
+
+        <div className={styles.vacancy__right}>
+          <div className={styles.vacancy__filters}>
+            
+            {/* Channel filters */}
+            <div className={styles.vacancy__filters__item}>
+                <div className={styles.vacancy__filters__item__form}>
+                  <input
+                  type="text" 
+                  value={channelNickname}
+                  onChange={(e) => setChannelNickname(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      setChannels([...channels, channelNickname])
+                      setChannelNickname("")
+                    }
+                  }}
+                  placeholder="Enter your channel..."
+                  required />
+                  <button onClick={() => {
+                    setChannels([...channels, channelNickname])
+                    setChannelNickname("")
+                  }}>+</button>
+                </div>
+
+                <div className={styles.vacancy__filters__item__list}>
+                  {channels ? channels.map(channel => 
+                    <span className={styles.vacancy__filters__item__list__item} key={channel}>
+                      {channel}
+                      <button onClick={() => setChannels(channels.filter((c) => c !== channel))}>x</button>
+                    </span>
+                  ) : <></>}
+                </div>
+            </div>
+
+            {/* Keyword filters */}
+            <div className={styles.vacancy__filters__item}>
+                <div className={styles.vacancy__filters__item__form}>
+                  <input
+                    type="text" 
+                    value={keywordName}
+                    onChange={(e) => setKeywordName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        setKeywords([...keywords, keywordName])
+                        setKeywordName("")
+                      }
+                    }}
+                    placeholder="Enter your keyword..."
+                    required />
+                    <button onClick={() => {
+                      setKeywords([...keywords, keywordName])
+                      setKeywordName("")
+                    }}>+</button>
+                </div>
+                <div className={styles.vacancy__filters__item__list}>
+                  {keywords ? keywords.map(keyword => 
+                    <div className={styles.vacancy__filters__item__list__item} key={keyword}>
+                      {keyword}
+                      <button onClick={() => setKeywords(keywords.filter((k) => k !== keyword))}>x</button>
+                    </div>
+                  ) : <></>}
+                </div>
+            </div>
+
+            {/* Negative keyword filters */}
+            <div className={styles.vacancy__filters__item}>
+                <div className={styles.vacancy__filters__item__form}>
+                  <input
+                    type="text" 
+                    value={negativeKeywordName}
+                    onChange={(e) => setNegativeKeywordName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        setNegativeKeywords([...negative_keywords, negativeKeywordName])
+                        setNegativeKeywordName("")
+                      }
+                    }}
+                    placeholder="Enter your negative keyword..."
+                    required />
+                    <button onClick={() => {
+                      setNegativeKeywords([...negative_keywords, negativeKeywordName])
+                      setNegativeKeywordName("")
+                    }}>+</button>
+                </div>
+
+                  <div className={styles.vacancy__filters__item__list}>
+                    {negative_keywords ? negative_keywords.map(negativeKeyword => 
+                      <div className={styles.vacancy__filters__item__list__item} key={negativeKeyword}>
+                        {negativeKeyword}
+                        <button onClick={() => setNegativeKeywords(negative_keywords.filter((k) => k !== negativeKeyword))}>x</button>
+                      </div>
+                    ) : <></>}
+                  </div>
+            </div>
+
+            {/* Period filter */}
+            <div className={styles.vacancy__filters__item}>
+                <input
+                  type="integer" 
+                  value={period}
+                  onChange={(e) => setPeriod(parseInt(e.target.value) || 0)}
+                  placeholder="Enter days count..."
+                  required />
+            </div>
+
+            <button className={styles.search__button} onClick={getVacancies}>Search 🔎</button>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  )
+}
+
+export default App

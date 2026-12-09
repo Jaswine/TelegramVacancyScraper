@@ -1,0 +1,123 @@
+.vacancy {
+    width: 100%;
+    padding: 50px 7%;
+}
+.vacancy__inner {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 70% 30%;
+}
+.vacancy__top {
+    margin-bottom: 50px
+}
+
+button {
+    /* margin-left: 10px; */
+    background-color: var(--primary);
+    color: var(--white);
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 5px 8px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+
+    transition: all .3s ease-in-out;
+}
+button:hover {
+    background-color: var(--orange);
+    color: var(--primary);
+
+    border: none;
+    outline: none;
+}
+
+.vacancy__left {
+    width: 100%;
+    padding-right: 60px;
+}
+.vacancy__list {
+    margin-bottom: 30%;
+}
+.vacancy__item {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 5px;
+}
+.vacancy__item__channel {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    opacity: 0.6;
+    font-size: 16px;
+}
+
+.vacancy__right {
+    width: 100%;
+}
+.vacancy__filters {
+    display: flex;
+    align-items: right;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 10px;
+}
+.vacancy__filters__item {
+    width: 100%;
+    margin-bottom: 10px;
+}
+.vacancy__filters__item__list {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;   /* перенос на новую строку */
+    gap: 10px 6px;   
+}
+.vacancy__filters__item__list__item {
+    background-color: var(--orange);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 14px;   
+}
+.vacancy__filters__item__list__item button {
+    margin-left: 2px;
+    background-color: var(--orange);
+    color: var(--primary);
+}
+.vacancy__filters__item__list__item button:hover {
+    color: var(--white);
+}
+.vacancy__filters__item__form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.search__button {
+    padding: 8px 12px;
+    border: none;
+    width: 100px;
+}
+
+.vacancy__filters__item input {
+    border: none;
+    outline: none;
+    border-bottom: 2px solid var(--primary);
+    font-size: 16px;
+    padding: 5px 8px;
+    color: var(--primary);
+    width: 100%;
+}
+.vacancy__filters__item input:focus {
+    border-bottom: 2px solid var(--orange);
+}
+
+.vacancy__filters__item input::placeholder {
+    color: rgba(20, 20, 20, 0.3);
+}
+
+.vacancy__error {
+    color: var(--orange);
+    font-size: 18px;
+    margin-bottom: 10px;
+}

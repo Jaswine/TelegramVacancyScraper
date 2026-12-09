@@ -18,12 +18,13 @@ logger = logging.getLogger(__name__)
 # -------------------------
 # Get Vacancies
 # -------------------------
-@router.get("/parse",
+@router.post("/parse",
             response_model=VacancyParsePaginationSchema,
             status_code=status.HTTP_200_OK)
 async def get_vacancies(
         request_data: VacancyParseRequest
 ):
+    logger.info("\n\nGET VACANCIES\n")
     try:
         # Вычисляем дату
         cutoff_date = datetime.now(timezone.utc) - timedelta(days=request_data.period)
