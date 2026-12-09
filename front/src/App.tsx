@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { exportSettings, importSettings } from "./utils/settingsFile";
 import styles from './App.module.css'
 import { $axios } from './api'
 
@@ -17,6 +18,7 @@ function App() {
 
   const [period, setPeriod] = useState(0)
 
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("")
 
 
@@ -25,6 +27,9 @@ function App() {
 	}, [])
 
   const getVacancies = () => {
+    setLoading(true)
+    setVacancies([])
+
 		$axios.post('/parse', {
       channels: channels,
       keywords: keywords,
@@ -41,6 +46,9 @@ function App() {
 				console.log(error)
         setError(error)
 			})
+      .finally(() => {
+        setLoading(false)
+      })
 	}
 
 
@@ -51,6 +59,23 @@ function App() {
       hour: "2-digit",
       minute: "2-digit",
     });
+
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const s = await importSettings(file);
+      if (s.channels) setChannels(s.channels);
+      if (s.keywords) setKeywords(s.keywords);
+      if (s.negative_keywords) setNegativeKeywords(s.negative_keywords);
+      if (s.period !== undefined) setPeriod(s.period);
+    } catch {
+      alert("Не удалось прочитать файл: проверь формат");
+    }
+    e.target.value = ""; // чтобы можно было выбрать тот же файл повторно
+  };
 
 
   return (
@@ -63,33 +88,53 @@ function App() {
       <div className={styles.vacancy__inner}>
         <div className={styles.vacancy__left}>
 
-          {/* Error message */}
+          
 
+          {/* Error message */}
           {error && (
             <div className={styles.vacancy__error}>
               <p>⚠️ {error.message}</p>
             </div>
           )}
 
-          <div className={styles.vacancy__list}>
-            {vacancies ? vacancies.map(vacancy => 
-              <div className={styles.vacancy__item} key={vacancy.id}>
-                <p>{vacancy.message}</p>
-                <div className={styles.vacancy__item__channel}>
-                  <span>👀 {vacancy.views}</span>
-                  <span>{formatDate(vacancy.date)}</span>
+          {loading ? (
+            <div className={styles.loader} />
+          ) :(
+            <div className={styles.vacancy__list}>
+              {vacancies ? vacancies.map(vacancy => 
+                <div className={styles.vacancy__item} key={vacancy.id}>
+                  <p>{vacancy.message}</p>
+                  <div className={styles.vacancy__item__channel}>
+                    <span>👀 {vacancy.views}</span>
+                    <span>{formatDate(vacancy.date)}</span>
+                  </div>
                 </div>
-              </div>
-          ) : <p>No vacancies found</p>}
+            ) : <p>No vacancies found</p>}
 
-          </div>
+            </div>
+          )}
         </div>
 
         <div className={styles.vacancy__right}>
           <div className={styles.vacancy__filters}>
+
+            <div className={styles.vacancy_filters_buttons}>
+              <button onClick={() => exportSettings({ channels, keywords, negative_keywords, period })}>
+                Export ⬇
+              </button>
+                <button onClick={() => fileInput.current?.click()}>Import ⬆</button>
+                <input
+                  ref={fileInput}
+                  type="file"
+                  accept=".json,.txt"
+                  onChange={handleImport}
+                  hidden
+                />
+            </div>
             
             {/* Channel filters */}
             <div className={styles.vacancy__filters__item}>
+              <label>Channel:</label>
                 <div className={styles.vacancy__filters__item__form}>
                   <input
                   type="text" 
@@ -101,7 +146,7 @@ function App() {
                       setChannelNickname("")
                     }
                   }}
-                  placeholder="Enter your channel..."
+                  placeholder="Enter channel..."
                   required />
                   <button onClick={() => {
                     setChannels([...channels, channelNickname])
@@ -121,6 +166,7 @@ function App() {
 
             {/* Keyword filters */}
             <div className={styles.vacancy__filters__item}>
+              <label>Keywords:</label>
                 <div className={styles.vacancy__filters__item__form}>
                   <input
                     type="text" 
@@ -132,7 +178,7 @@ function App() {
                         setKeywordName("")
                       }
                     }}
-                    placeholder="Enter your keyword..."
+                    placeholder="Enter keyword..."
                     required />
                     <button onClick={() => {
                       setKeywords([...keywords, keywordName])
@@ -151,6 +197,7 @@ function App() {
 
             {/* Negative keyword filters */}
             <div className={styles.vacancy__filters__item}>
+              <label>Negative Keywords:</label>
                 <div className={styles.vacancy__filters__item__form}>
                   <input
                     type="text" 
@@ -162,7 +209,7 @@ function App() {
                         setNegativeKeywordName("")
                       }
                     }}
-                    placeholder="Enter your negative keyword..."
+                    placeholder="Enter negative keyword..."
                     required />
                     <button onClick={() => {
                       setNegativeKeywords([...negative_keywords, negativeKeywordName])
@@ -182,6 +229,7 @@ function App() {
 
             {/* Period filter */}
             <div className={styles.vacancy__filters__item}>
+              <label>Period (days):</label>
                 <input
                   type="integer" 
                   value={period}
