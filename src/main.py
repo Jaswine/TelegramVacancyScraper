@@ -17,6 +17,7 @@ def setup_logging():
     logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
     logging.getLogger("uvicorn.error").setLevel(logging.INFO)
 
+
 def create_app() -> FastAPI:
     setup_logging()
     logger = logging.getLogger("main")

@@ -36,6 +36,8 @@ class VacancyParseSchema(BaseModel):
     date: datetime
     message: str = ""
     views: int = Field(default=0)
+    reply_button_url: str | None = None
+    post_url: str | None = None
 
 class VacancyParsePaginationSchema(BaseModel):
     page: int

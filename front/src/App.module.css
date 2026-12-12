@@ -14,7 +14,7 @@
 }
 
 /* Кнопочкин */
-button {
+button, .button {
     /* margin-left: 10px; */
     background-color: var(--primary);
     color: var(--white);
@@ -25,10 +25,12 @@ button {
     cursor: pointer;
     border: none;
     outline: none;
+    text-decoration: none;
+
 
     transition: all .3s ease-in-out;
 }
-button:hover {
+button:hover, .button:hover {
     background-color: var(--orange);
     color: var(--primary);
 
@@ -81,9 +83,34 @@ button:hover {
     margin-top: 10px;
     display: flex;
     justify-content: space-between;
-    opacity: 0.6;
+    align-items: center;
     font-size: 16px;
     margin-bottom: 5px;
+    gap: 10px;
+}
+.vacancy__item__channel span {
+    opacity: 0.6;
+
+}
+.vacancy__item__channel div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.vacancy__item__channel .button {
+    width: 100%;
+    text-align: center;
+    padding: 8px;
+    font-size: 14px;
+    background-color: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    /* border: 2px solid rgba(20, 20, 20, 0.5);
+    color: rgba(20, 20, 20, 0.5); */
+}
+.vacancy__item__channel .button:hover {
+    border-color: var(--orange);
+    background-color: var(--orange);
 }
 
 .vacancy__right {

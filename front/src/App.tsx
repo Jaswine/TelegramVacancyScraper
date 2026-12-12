@@ -106,7 +106,15 @@ function App() {
                   <p>{vacancy.message}</p>
                   <div className={styles.vacancy__item__channel}>
                     <span>👀 {vacancy.views}</span>
-                    <span>{formatDate(vacancy.date)}</span>
+                    <div>
+                      <span>{formatDate(vacancy.date)}</span>
+                    </div>
+                  </div>
+                  <div className={styles.vacancy__item__channel}>
+                    {vacancy.post_url && 
+                      <a className={styles.button} href={vacancy.post_url} target="_blank" rel="noopener noreferrer">Open ↗️</a>}
+                    {vacancy.reply_button_url && 
+                      <a className={styles.button} href={vacancy.reply_button_url} target="_blank" rel="noopener noreferrer">Apply 📨</a>}
                   </div>
                 </div>
             ) : <p>No vacancies found</p>}

@@ -6,7 +6,8 @@ from telethon.sync import TelegramClient
 
 from schemas import VacancyParseRequest, VacancyParsePaginationSchema, VacancyParseSchema
 from src.config import settings
-from src.utils import matches_keywords, extract_peer_id, looks_like_vacancy, matches_negative_keywords
+from src.utils import matches_keywords, extract_peer_id, looks_like_vacancy, matches_negative_keywords, \
+    extract_apply_url, build_post_url
 
 router = APIRouter(prefix="", tags=["Main"])
 
@@ -91,6 +92,9 @@ async def get_vacancies(
 
                         peer_id = extract_peer_id(message)
 
+                        reply_button_url = extract_apply_url(message.reply_markup)
+                        post_url = build_post_url(channel, message.id, peer_id)
+
                         # Добавляем в список вакансий
                         vacancies.append(
                             VacancyParseSchema(
@@ -99,6 +103,8 @@ async def get_vacancies(
                                 date=message.date,
                                 message=message.message,
                                 views=message.views or 0,
+                                reply_button_url=reply_button_url,
+                                post_url=post_url
                             )
                         )
 

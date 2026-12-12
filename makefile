@@ -1,8 +1,8 @@
 # Makefile
 
 # Phony targets
-.PHONY: help setup install \
-        run-api \
+.PHONY: help setup install-back install-front \
+        run-api run-front run-all \
         clean
 
 
@@ -23,7 +23,7 @@ setup: ## Setting up virtual environment
 	@echo "🚀  Setting up virtual environment..."
 	python3 -m venv .venv
 	@echo "🚀  Installing pre-commit and activating git hooks..."
-	. .venv/bin/activate && pip install pre-commit && pre-commit install
+	. .venv/bin/activate
 	@echo "✅  Environment is set up. Activate with: source .venv/bin/activate"
 
 install-back: ## Install backend dependencies

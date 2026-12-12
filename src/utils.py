@@ -9,6 +9,36 @@ def extract_peer_id(peer_id) -> str:
     ) or getattr(peer_id, "user_id", None) or str(peer_id)
     return str(raw_peer_id)
 
+def extract_apply_url(reply_markup) -> str | None:
+    """
+        Достаем ссылку, если под сообщением имеется кнопка для отклика
+    """
+    if not reply_markup:
+        return None
+
+    urls: list[tuple[str, str]] = []  # (текст кнопки, url)
+    for row in getattr(reply_markup, "rows", None) or []:
+        for button in getattr(row, "buttons", None) or []:
+            # новая схема: button.type.url; старая: button.url
+            url = getattr(getattr(button, "type", None), "url", None) or getattr(button, "url", None)
+            if url:
+                urls.append((getattr(button, "text", "") or "", url))
+
+    if not urls:
+        return None
+
+    return urls[0][1]
+
+def build_post_url(channel: str, message_id: int, peer_id: str | None = None) -> str:
+    """
+        Формирование ссылки на пост. channel: username канала или None для приватного.
+    """
+    if channel and not channel.lstrip("-").isdigit():
+        return f"https://t.me/{channel}/{message_id}"
+    # приватный канал: нужен числовой id без -100
+    cid = str(peer_id or channel).removeprefix("-100")
+    return f"https://t.me/c/{cid}/{message_id}"
+
 
 def matches_keywords(text: str, keywords: list[str] | None) -> bool:
     """
