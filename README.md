@@ -5,8 +5,7 @@
 
 For automatic parsing vacancies from telegram accounts and filter them.
 
-![front_1.png](docs/front_1.png)
-
+<img width="2560" height="1600" alt="front_1" src="https://github.com/user-attachments/assets/18d2b4d0-b927-4d91-93ac-ca7f7f33e216" />
 
 # ✨ Futures
 
